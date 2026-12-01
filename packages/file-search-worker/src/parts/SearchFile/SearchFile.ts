@@ -1,7 +1,7 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as GetProtocol from '../GetProtocol/GetProtocol.ts'
-import * as SearchFileModule from '../SearchFileModule/SearchFileModule.ts'
 import * as Hash from '../Hash/Hash.ts'
+import * as SearchFileModule from '../SearchFileModule/SearchFileModule.ts'
 
 export const searchFile = async (
   path: string,
@@ -22,9 +22,7 @@ export const searchFile = async (
     return response
   }
   try {
-    const inputs = [path, value, prepare, assetDir, response]
-
-    const hash = await Hash.hash(inputs)
+    const hash = await Hash.hash([path, value, prepare, assetDir, response])
     return {
       hash,
       matchesCache: hash === ifNonMatch,
