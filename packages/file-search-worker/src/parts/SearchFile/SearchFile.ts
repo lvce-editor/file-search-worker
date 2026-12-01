@@ -1,6 +1,7 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as GetProtocol from '../GetProtocol/GetProtocol.ts'
 import * as SearchFileModule from '../SearchFileModule/SearchFileModule.ts'
+import * as Hash from '../Hash/Hash.ts'
 
 export const searchFile = async (
   path: string,
@@ -21,9 +22,9 @@ export const searchFile = async (
     return response
   }
   try {
-    const hashInput = JSON.stringify([path, value, prepare, assetDir, response])
-    const hashBytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(hashInput))
-    const hash = Array.from(new Uint8Array(hashBytes), (byte) => byte.toString(16).padStart(2, '0')).join('')
+    const inputs = [path, value, prepare, assetDir, response]
+
+    const hash = await Hash.hash(inputs)
     return {
       hash,
       matchesCache: hash === ifNonMatch,
