@@ -46,10 +46,10 @@
     }
   },
   "devDependencies": {
-    "@jest/globals": "^30.4.1",
-    "@lvce-editor/rpc": "^6.8.0",
-    "@lvce-editor/rpc-registry": "^9.66.0",
-    "jest": "^30.4.2",
-    "ts-jest": "^29.4.11"
+    "@jest/globals": "^30.5.2",
+    "@lvce-editor/rpc": "^6.24.0",
+    "@lvce-editor/rpc-registry": "^9.67.1",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15"
   }
 }
