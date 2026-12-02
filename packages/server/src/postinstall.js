@@ -40,3 +40,14 @@ for (const file of await readdir(rendererWorkerDistPath)) {
 if (!found) {
   throw new Error('File search worker URL not found in renderer chunks')
 }
+
+const indexHtmlPath = join(serverStaticPath, 'index.html')
+const indexHtml = await readFile(indexHtmlPath, 'utf8')
+const workerUrlPattern = /("develop\.fileSearchWorkerPath"\s*:\s*)"[^"]*"/
+if (!workerUrlPattern.test(indexHtml)) {
+  throw new Error('File search worker URL not found in the server runtime configuration')
+}
+await writeFile(
+  indexHtmlPath,
+  indexHtml.replace(workerUrlPattern, (_, key) => key + JSON.stringify(remoteUrl)),
+)

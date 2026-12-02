@@ -6,7 +6,8 @@ import { root } from './root.js'
 const require = createRequire(join(root, 'packages', 'server', 'package.json'))
 const { exportStatic } = require('@lvce-editor/shared-process')
 
-process.env.PATH_PREFIX = '/file-search-worker'
+const pathPrefix = '/file-search-worker'
+process.env.PATH_PREFIX = pathPrefix
 const { commitHash } = await exportStatic({ root, extensionPath: '' })
 const workerDist = join(root, 'dist', commitHash, 'packages', 'file-search-worker', 'dist')
 await cp(join(root, '.tmp', 'dist', 'dist'), workerDist, { recursive: true })
@@ -28,5 +29,15 @@ for (const file of await readdir(rendererDist)) {
 }
 if (!found) {
   throw new Error('File search worker URL not found in exported renderer chunks')
+}
+const workerUrl = `${pathPrefix}/${commitHash}/packages/file-search-worker/dist/fileSearchWorkerMain.js`
+const workerUrlPattern = /("develop\.fileSearchWorkerPath"\s*:\s*)"[^"]*"/
+for (const entry of ['index.html', join('chat', 'index.html')]) {
+  const path = join(root, 'dist', entry)
+  const html = await readFile(path, 'utf8')
+  await writeFile(
+    path,
+    html.replace(workerUrlPattern, (_, key) => key + JSON.stringify(workerUrl)),
+  )
 }
 await cp(join(root, 'dist'), join(root, '.tmp', 'static'), { recursive: true })

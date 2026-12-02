@@ -16,6 +16,10 @@
     "packages/server": {
       "project": ["src/**/*.js"],
       "ignoreDependencies": ["@lvce-editor/server"]
+    },
+    "packages/e2e": {
+      "entry": ["src/**/*.ts"],
+      "project": ["src/**/*.ts"]
     }
   }
 }
