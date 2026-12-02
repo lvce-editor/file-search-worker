@@ -5,11 +5,11 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "e2e": "test-with-playwright --only-extension=./extension --test-path=. --server-path=../../node_modules/@lvce-editor/server/bin/server.js",
-    "e2e:headless": "test-with-playwright --only-extension=./extension --test-path=. --server-path=../../node_modules/@lvce-editor/server/bin/server.js --headless",
+    "e2e": "test-with-playwright",
+    "e2e:headless": "test-with-playwright --headless",
     "type-check": "tsc"
   },
   "devDependencies": {
-    "@lvce-editor/test-with-playwright": "^22.8.1"
+    "@lvce-editor/test-with-playwright": "^22.47.0"
   }
 }

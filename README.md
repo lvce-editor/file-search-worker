@@ -19,3 +19,5 @@ cd file-search-worker &&
 npm ci &&
 npm test
 ```
+
+Run `npm run dev` to build and watch the local worker and launch the LVCE server with it linked. To run the browser tests, build the worker with `npm run build` and then run `npm run e2e:headless --workspace=packages/e2e`.
