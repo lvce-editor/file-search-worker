@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { root } from './root.js'
 
-const require = createRequire(join(root, 'packages', 'server', 'package.json'))
+const require = createRequire(import.meta.url)
 const { exportStatic } = require('@lvce-editor/shared-process')
 
 const pathPrefix = '/file-search-worker'
