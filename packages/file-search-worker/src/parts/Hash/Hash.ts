@@ -1,6 +1,4 @@
-
-const bytesToString = (byte: number) => byte.toString(16).padStart(2, '0')
-
+const bytesToString = (byte: number): string => byte.toString(16).padStart(2, '0')
 
 export const hash = async (inputs: readonly unknown[]): Promise<string> => {
   const hashInput = JSON.stringify(inputs)
