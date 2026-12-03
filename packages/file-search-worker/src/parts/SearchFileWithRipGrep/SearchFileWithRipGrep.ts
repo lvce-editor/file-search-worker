@@ -4,6 +4,12 @@ import * as GetFileSearchRipGrepArgs from '../GetFileSearchRipGrepArgs/GetFileSe
 import * as SearchProcess from '../SearchProcess/SearchProcess.ts'
 import * as SplitLines from '../SplitLines/SplitLines.ts'
 
+interface SearchFileResult {
+  readonly hash: string
+  readonly matchesCache: boolean
+  readonly results: string
+}
+
 export const searchFile = async (
   path: string,
   value: string,
@@ -25,7 +31,7 @@ export const searchFile = async (
   if (ifNonMatch !== undefined) {
     options.ifNonMatch = ifNonMatch
   }
-  const response = await SearchProcess.invoke('SearchFile.searchFile', options)
+  const response: string | SearchFileResult = await SearchProcess.invoke('SearchFile.searchFile', options)
   if (typeof response === 'string') {
     return SplitLines.splitLines(response)
   }
