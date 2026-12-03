@@ -31,7 +31,7 @@ export const searchFile = async (
   if (ifNonMatch !== undefined) {
     options.ifNonMatch = ifNonMatch
   }
-  const response = await SearchProcess.invoke<string | SearchFileResult>('SearchFile.searchFile', options)
+  const response: string | SearchFileResult = await SearchProcess.invoke('SearchFile.searchFile', options)
   if (typeof response === 'string') {
     return SplitLines.splitLines(response)
   }

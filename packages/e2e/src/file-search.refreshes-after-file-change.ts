@@ -4,10 +4,8 @@ export const name = 'file-search.refreshes-after-file-change'
 
 export const test: Test = async ({ Command, expect, FileSystem, Locator, QuickPick, Workspace }) => {
   const workspaceUri = await FileSystem.getTmpDir({ scheme: 'file' })
-  const workspacePath = decodeURIComponent(new URL(workspaceUri).pathname).replace(/^\/([a-z]:)/i, '$1')
   await FileSystem.writeFile(`${workspaceUri}/release-notes.txt`, '')
-  // eslint-disable-next-line e2e/prefer-workspace-set-uri -- File-search results require the native workspace path with the pinned test renderer.
-  await Workspace.setPath(workspacePath)
+  await Workspace.setUri(workspaceUri)
   await QuickPick.open()
   await QuickPick.setValue('release-notes')
 
