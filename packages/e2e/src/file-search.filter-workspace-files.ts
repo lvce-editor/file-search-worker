@@ -4,13 +4,12 @@ export const name = 'file-search.filter-workspace-files'
 
 export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, Workspace }) => {
   const workspaceUri = await FileSystem.getTmpDir({ scheme: 'file' })
-  const workspacePath = decodeURIComponent(new URL(workspaceUri).pathname).replace(/^\/([a-z]:)/i, '$1')
   await FileSystem.setFiles([
     { content: '', uri: `${workspaceUri}/report.txt` },
     { content: '', uri: `${workspaceUri}/report-draft.txt` },
     { content: '', uri: `${workspaceUri}/notes.txt` },
   ])
-  await Workspace.setPath(workspacePath)
+  await Workspace.setUri(workspaceUri)
   await QuickPick.open()
 
   const labels = Locator('.QuickPickItemLabel')

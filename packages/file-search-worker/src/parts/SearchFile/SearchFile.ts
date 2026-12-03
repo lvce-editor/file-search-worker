@@ -18,7 +18,7 @@ export const searchFile = async (
   } else {
     response = await RendererWorker.invoke('ExtensionHost.searchFileWithProvider', path, value, prepare)
   }
-  if (!Array.isArray(response) || ifNonMatch === undefined) {
+  if (ifNonMatch === undefined || !Array.isArray(response)) {
     return response
   }
   try {

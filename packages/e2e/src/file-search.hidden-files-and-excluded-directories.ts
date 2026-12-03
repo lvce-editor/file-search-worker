@@ -4,14 +4,13 @@ export const name = 'file-search.hidden-files-and-excluded-directories'
 
 export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, Workspace }) => {
   const workspaceUri = await FileSystem.getTmpDir({ scheme: 'file' })
-  const workspacePath = decodeURIComponent(new URL(workspaceUri).pathname).replace(/^\/([a-z]:)/i, '$1')
   await FileSystem.mkdir(`${workspaceUri}/elm-stuff`)
   await FileSystem.setFiles([
     { content: '', uri: `${workspaceUri}/.project-config` },
     { content: '', uri: `${workspaceUri}/source-artifact.txt` },
     { content: '', uri: `${workspaceUri}/elm-stuff/generated-artifact.txt` },
   ])
-  await Workspace.setPath(workspacePath)
+  await Workspace.setUri(workspaceUri)
   await QuickPick.open()
 
   const labels = Locator('.QuickPickItemLabel')

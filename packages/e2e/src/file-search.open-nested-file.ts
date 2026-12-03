@@ -4,12 +4,11 @@ export const name = 'file-search.open-nested-file'
 
 export const test: Test = async ({ Editor, expect, FileSystem, Locator, QuickPick, Workspace }) => {
   const workspaceUri = await FileSystem.getTmpDir({ scheme: 'file' })
-  const workspacePath = decodeURIComponent(new URL(workspaceUri).pathname).replace(/^\/([a-z]:)/i, '$1')
   const fileName = 'Plan 100% #.txt'
   const content = 'Opened through file search'
   await FileSystem.mkdir(`${workspaceUri}/docs`)
   await FileSystem.writeFile(`${workspaceUri}/docs/${encodeURIComponent(fileName)}`, content)
-  await Workspace.setPath(workspacePath)
+  await Workspace.setUri(workspaceUri)
   await QuickPick.open()
   await QuickPick.setValue(fileName)
 
