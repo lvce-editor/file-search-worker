@@ -12,6 +12,6 @@ export const clear = (): void => {
   }
 }
 
-export const getFn = (protocol: string): SearchFileHandler => {
+export const getFn = (protocol: string): SearchFileHandler | undefined => {
   return state[protocol]
 }
