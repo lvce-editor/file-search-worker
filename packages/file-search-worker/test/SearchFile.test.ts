@@ -21,7 +21,7 @@ test('searchFile uses the registered handler for file paths', async () => {
 
   const items = await SearchFile.searchFile('/test', 'file', false, '/assets')
 
-  expect(items).toEqual(expected)
+  expect(items).toStrictEqual(expected)
 })
 
 test('searchFile uses the registered handler for protocol paths', async () => {
@@ -38,7 +38,7 @@ test('searchFile uses the registered handler for protocol paths', async () => {
 
   const items = await SearchFile.searchFile('memfs:///test', 'file', true, '')
 
-  expect(items).toEqual(expected)
+  expect(items).toStrictEqual(expected)
 })
 
 test('searchFile supports conditional caching for array based handlers', async () => {
@@ -56,7 +56,7 @@ test('searchFile supports conditional caching for array based handlers', async (
   if (!('hash' in initial)) {
     throw new Error('Expected a cache response')
   }
-  await expect(SearchFile.searchFile('html:///test', '', true, '', initial.hash)).resolves.toEqual({
+  await expect(SearchFile.searchFile('html:///test', '', true, '', initial.hash)).resolves.toStrictEqual({
     hash: initial.hash,
     matchesCache: true,
     results: [],
@@ -65,8 +65,8 @@ test('searchFile supports conditional caching for array based handlers', async (
 
 test('searchFile delegates unregistered protocols to the workspace extension', async () => {
   using renderer = RendererWorker.registerMockRpc({ 'ExtensionHost.searchFileWithProvider': () => ['file.txt'] })
-  await expect(SearchFile.searchFile('remote-ssh://host/work', 'file', false, '')).resolves.toEqual(['file.txt'])
-  expect(renderer.invocations).toEqual([['ExtensionHost.searchFileWithProvider', 'remote-ssh://host/work', 'file', false]])
+  await expect(SearchFile.searchFile('remote-ssh://host/work', 'file', false, '')).resolves.toStrictEqual(['file.txt'])
+  expect(renderer.invocations).toStrictEqual([['ExtensionHost.searchFileWithProvider', 'remote-ssh://host/work', 'file', false]])
 })
 
 test('searchFile propagates provider failures', async () => {

@@ -9,6 +9,6 @@ test('searches files with fetch backend', async () => {
 
   const result = await SearchFileWithFetch.searchFile('https://example.com')
 
-  expect(result).toEqual(['https://example.com/file-1.ts', 'https://example.com/file-2.ts'])
-  expect(mockRpc.invocations).toEqual([['ExtensionHost.searchFileWithFetch', 'https://example.com']])
+  expect(result).toStrictEqual(['https://example.com/file-1.ts', 'https://example.com/file-2.ts'])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionHost.searchFileWithFetch', 'https://example.com']])
 })
