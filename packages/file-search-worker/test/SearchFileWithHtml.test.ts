@@ -9,6 +9,6 @@ test('searches files with html backend', async () => {
 
   const result = await SearchFileWithHtml.searchFile('html:///folder')
 
-  expect(result).toEqual(['html:///folder/file-1.ts'])
-  expect(mockRpc.invocations).toEqual([['ExtensionHost.searchFileWithHtml', 'html:///folder']])
+  expect(result).toStrictEqual(['html:///folder/file-1.ts'])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionHost.searchFileWithHtml', 'html:///folder']])
 })

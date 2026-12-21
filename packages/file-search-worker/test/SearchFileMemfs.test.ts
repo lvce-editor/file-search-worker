@@ -9,6 +9,6 @@ test('searches files from memory', async () => {
 
   const result = await SearchFileMemfs.searchFile('memfs:///folder')
 
-  expect(result).toEqual(['memfs:///folder/file-1.ts', 'memfs:///folder/file-2.ts'])
-  expect(mockRpc.invocations).toEqual([['ExtensionHost.searchFileWithMemory', 'memfs:///folder']])
+  expect(result).toStrictEqual(['memfs:///folder/file-1.ts', 'memfs:///folder/file-2.ts'])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionHost.searchFileWithMemory', 'memfs:///folder']])
 })
